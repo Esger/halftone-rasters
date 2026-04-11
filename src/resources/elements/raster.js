@@ -80,7 +80,12 @@ export class RasterCustomElement {
 	}
 
 	_setAngle(value) {
-		if (['radial', 'conical'].includes(this.selectedMap?.value.toLowerCase())) return;
+		const type = this.selectedMap?.value.toLowerCase();
+		if (type === 'radial') return;
+		if (type === 'conical') {
+			this.model.slices = Math.max(1, Math.round(value / window.innerHeight * 100));
+			return;
+		}
 		this.model.angle = Math.round(10 * value / window.innerHeight * 90) / 10;
 	}
 }
