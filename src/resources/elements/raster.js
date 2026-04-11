@@ -50,6 +50,7 @@ export class RasterCustomElement {
 	fileChanged(event) {
 		this.model.fileUrl = URL.createObjectURL(event.target.files[0]);
 		this.model.selectedFile = event.target.files[0].name;
+		this._eventAggregator.publish('save-settings');
 	}
 
 	settingChanged() {

@@ -3,7 +3,7 @@
 				${model.interactive ? 'interactive' : ''}"
 		  style="--size: ${model.size}vmax;
 				--angle: ${model.angle}deg;
-		  		--image: url(${fileUrl});
+		  		--image: url(${model.fileUrl});
 				--sliceAngle: ${360 / model.slices}deg;
 				--halfSliceAngle: ${180 / model.slices}deg;
 				--opacity: ${count > 2 ? 0.85 : 1};">
@@ -25,13 +25,13 @@
 			<section>
 				<fieldset>
 					<dummy></dummy>
-					<let setting-name.bind="'map-' + model.name"></let>
+					<let map-setting-name.bind="'map-' + model.id"></let>
 					<label class="sectionHeader"
-							for.bind="settingName">
+							for.bind="mapSettingName">
 							<span repeat.for="map of maps"
 									if.bind="map.id == selectedMap.id">${map.value}</span></label>
 					<select value.bind="selectedMap"
-							id.bind="settingName"
+							id.bind="mapSettingName"
 							change.delegate="mapChanged()">
 						<option repeat.for="map of maps"
 								model.bind="map">${map.value}
@@ -40,37 +40,37 @@
 				</fieldset>
 
 				<fieldset if.bind="selectedMap.value == 'image'">
-					<let setting-name.bind="'file-' + model.name"></let>
-					<label for.bind="settingName">Image</label>
+					<let file-setting-name.bind="'file-' + model.id"></let>
+					<label for.bind="fileSettingName">Image</label>
 					<input type="file"
-							id.bind="settingName"
+							id.bind="fileSettingName"
 							change.delegate="fileChanged($event)"
-							accept="image/*"></label>
-					<label for.bind="settingName">${selectedFile || 'choose file'}</label>
+							accept="image/*">
+					<label for.bind="fileSettingName">${model.selectedFile || 'choose file'}</label>
 				</fieldset>
 
 				<fieldset if.bind="selectedMap.value == 'image'">
-					<let setting-name.bind="'grayscale-' + model.name"></let>
-					<label for.bind="settingName">Grayscale</label>
+					<let grayscale-setting-name.bind="'grayscale-' + model.id"></let>
+					<label for.bind="grayscaleSettingName">Grayscale</label>
 					<input type="checkbox"
 							checked.bind="model.grayscale"
 							change.delegate="settingChanged()"
-							id.bind="settingName">
+							id.bind="grayscaleSettingName">
 				</fieldset>
 
 				<fieldset>
-					<let setting-name.bind="'interactive-' + model.name"></let>
-					<label for.bind="settingName">Interactive</label>
+					<let interactive-setting-name.bind="'interactive-' + model.id"></let>
+					<label for.bind="interactiveSettingName">Interactive</label>
 					<input type="checkbox"
 							checked.bind="model.interactive"
-							id.bind="settingName">
+							id.bind="interactiveSettingName">
 				</fieldset>
 
 				<fieldset if.bind="!['conical'].includes(selectedMap.value.toLowerCase())">
-					<let setting-name.bind="'size-' + model.name"></let>
-					<label for.bind="settingName">Size: ${model.size & throttle}%</label>
+					<let size-setting-name.bind="'size-' + model.id"></let>
+					<label for.bind="sizeSettingName">Size: ${model.size & throttle}%</label>
 					<input type="range"
-							id.bind="settingName"
+							id.bind="sizeSettingName"
 							autofocus
 							step=".1"
 							min=".5"
@@ -80,27 +80,27 @@
 				</fieldset>
 
 				<fieldset if.bind="selectedMap.value == 'conical'">
-					<let setting-name.bind="'slices-' + model.name"></let>
-					<label for.bind="settingName">Slices: ${model.slices & throttle}</label>
+					<let slices-setting-name.bind="'slices-' + model.id"></let>
+					<label for.bind="slicesSettingName">Slices: ${model.slices & throttle}</label>
 					<input type="range"
 							step="1"
 							min="1"
 							max="100"
 							value.bind="model.slices"
-							id.bind="settingName"
+							id.bind="slicesSettingName"
 							input.delegate="settingChanged()">
 				</fieldset>
 
 				<fieldset if.bind="['lined','dotted','image'].includes(selectedMap.value.toLowerCase())"
 						  data-value="${selectedMap.value.toLowerCase()}">
-					<let setting-name.bind="'angle-' + model.name"></let>
-					<label for.bind="settingName">Angle: ${model.angle & throttle}°</label>
+					<let angle-setting-name.bind="'angle-' + model.id"></let>
+					<label for.bind="angleSettingName">Angle: ${model.angle & throttle}°</label>
 					<input type="range"
 							step=".1"
 							min="0"
 							max="90"
 							value.bind="model.angle"
-							id.bind="settingName"
+							id.bind="angleSettingName"
 							change.delegate="settingChanged()">
 				</fieldset>
 
