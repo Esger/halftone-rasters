@@ -12,6 +12,7 @@ export class RasterCustomElement {
 
 	maps = [
 		{ id: 0, value: 'dotted' },
+		{ id: 5, value: 'hexagonal', label: 'dotted hexagonal' },
 		{ id: 1, value: 'lined' },
 		{ id: 2, value: 'radial' },
 		{ id: 3, value: 'conical' },

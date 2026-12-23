@@ -15,6 +15,10 @@ raster {
 		filter: grayscale(1);
 	}
 
+	&.hidden {
+		display: none;
+	}
+
 	&.dotted {
 		background-image   : radial-gradient(closest-corner, #777, #fff);
 		background-repeat  : repeat;
@@ -25,6 +29,21 @@ raster {
 		/* &.sharpened {
 			--sharpen         : blur(2px) contrast(5);
 		} */
+	}
+
+	&.hexagonal {
+		--hex-w              : var(--size);
+		--hex-h              : calc(var(--size) * 1.7320508);
+		--hex-r              : calc(var(--size) * 0.5773503);
+		background-color     : #fff;
+		background-image     : radial-gradient(circle var(--hex-r), #777, #fff),
+							   radial-gradient(circle var(--hex-r), #777, #fff);
+		background-repeat    : repeat;
+		background-size      : var(--hex-w) var(--hex-h);
+		background-position  : center,
+							   calc(50% + var(--hex-w) / 2) calc(50% + var(--hex-h) / 2);
+		background-blend-mode: darken;
+		rotate               : var(--angle);
 	}
 
 	&.lined {
