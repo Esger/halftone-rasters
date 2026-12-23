@@ -84,8 +84,17 @@ controls {
 			font-size: inherit;
 		}
 
-		&:not(.toggles) > label:first-of-type:not(.sectionHeader) {
+		&:not(.toggles):not(.global-control) > label:first-of-type:not(.sectionHeader) {
 			flex: 0 0 11ch;
+		}
+
+		&.global-control {
+			margin: 0.2rem 0 0.6rem;
+
+			>label:first-of-type {
+				flex       : 0 0 14ch;
+				white-space: nowrap;
+			}
 		}
 
 		&.toggles {
@@ -278,8 +287,12 @@ controls {
 			margin: 0.5rem 0;
 			gap   : 0.5rem;
 
-			&:not(.toggles) > label:first-of-type:not(.sectionHeader) {
+			&:not(.toggles):not(.global-control) > label:first-of-type:not(.sectionHeader) {
 				flex: 0 0 10ch;
+			}
+
+			&.global-control > label:first-of-type {
+				flex: 0 0 14ch;
 			}
 
 			&.toggles {

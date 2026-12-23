@@ -8,6 +8,28 @@ export class Controls {
 		this._element = element;
 		this._eventAggregator = eventAggregator;
 		this._mySettingsService = mySettingsService;
+
+		const savedContrast = this._mySettingsService.getMySettings('contrast');
+		this.contrast = savedContrast != null ? savedContrast : 80;
+		this.contrastSlider = this._contrastToSlider(this.contrast);
+	}
+
+	contrastChanged(save = false) {
+		this.contrast = this._sliderToContrast(this.contrastSlider);
+		this._eventAggregator.publish('contrast-changed', this.contrast);
+		if (save) {
+			this._mySettingsService.saveMySettings('contrast', this.contrast);
+		}
+	}
+
+	_sliderToContrast(slider) {
+		const raw = 1 + 79 * Math.pow(Number(slider) / 100, 2.5);
+		return raw < 10 ? Math.round(raw * 10) / 10 : Math.round(raw);
+	}
+
+	_contrastToSlider(contrast) {
+		const clamped = Math.min(80, Math.max(1, Number(contrast)));
+		return Math.round(100 * Math.pow((clamped - 1) / 79, 1 / 2.5));
 	}
 
 	attached() {
