@@ -17,15 +17,23 @@ export class MySettingsService {
 		return this._settings[setting];
 	}
 
+	reset() {
+		this._settings = this._defaultSettings();
+		localStorage.setItem(this._settingsName, JSON.stringify(this._settings));
+		return this._settings;
+	}
+
 	_defaultSettings() {
 		return {
 			"version": this._version,
+			"contrast": 80,
 			"sheets": [{
 				"id": 0,
 				"raster": 0,
 				"size": 3,
 				"angle": 45,
 				"slices": 69,
+				"color": "#777777",
 				"grayscale": false,
 				"interactive": false
 			}, {
@@ -34,6 +42,7 @@ export class MySettingsService {
 				"size": 3,
 				"angle": 24,
 				"slices": 69,
+				"color": "#777777",
 				"grayscale": false,
 				"interactive": false
 			}]

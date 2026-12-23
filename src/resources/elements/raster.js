@@ -12,6 +12,7 @@ export class RasterCustomElement {
 
 	maps = [
 		{ id: 0, value: 'dotted' },
+		{ id: 5, value: 'hexagonal', label: 'dotted hexagonal' },
 		{ id: 1, value: 'lined' },
 		{ id: 2, value: 'radial' },
 		{ id: 3, value: 'conical' },
@@ -24,6 +25,9 @@ export class RasterCustomElement {
 	}
 
 	bind() {
+		if (!this.model.color) {
+			this.model.color = '#777777';
+		}
 		const interactive = this.model.interactive;
 		this.model.interactive = undefined;
 		setTimeout(() => {
@@ -50,6 +54,7 @@ export class RasterCustomElement {
 	fileChanged(event) {
 		this.model.fileUrl = URL.createObjectURL(event.target.files[0]);
 		this.model.selectedFile = event.target.files[0].name;
+		this._eventAggregator.publish('save-settings');
 	}
 
 	settingChanged() {
@@ -79,7 +84,12 @@ export class RasterCustomElement {
 	}
 
 	_setAngle(value) {
-		if (['radial', 'conical'].includes(this.selectedMap?.value.toLowerCase())) return;
+		const type = this.selectedMap?.value.toLowerCase();
+		if (type === 'radial') return;
+		if (type === 'conical') {
+			this.model.slices = Math.max(1, Math.round(value / window.innerHeight * 100));
+			return;
+		}
 		this.model.angle = Math.round(10 * value / window.innerHeight * 90) / 10;
 	}
 }

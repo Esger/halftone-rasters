@@ -6,6 +6,18 @@
 
 	<div class="controls">
 		<dl class="tabs"></dl>
+		<fieldset class="global-control">
+			<label for="global-contrast">Contrast: ${contrast}</label>
+			<input type="range"
+					id="global-contrast"
+					min="0"
+					max="100"
+					step="1"
+					value.bind="contrastSlider"
+					input.delegate="contrastChanged(false)"
+					change.delegate="contrastChanged(true)">
+			<button click.delegate="reset()">Reset</button>
+		</fieldset>
 	</div>
 
 	<p class="credits">Click image to lock rasters. <a class="ashWareLink" href="https://ashware.nl"><span>&copy;</span>ashWare</a></p>
