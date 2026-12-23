@@ -43,6 +43,29 @@ export class Controls {
 				"mouseY": 129
 			}
 		], [
+			{ // dotted hexagonal
+				"id": 0,
+				"raster": 5,
+				"size": "3",
+				"angle": "0",
+				"slices": 69,
+				"grayscale": false,
+				"interactive": false,
+				"mouseX": 1258,
+				"mouseY": 129
+			},
+			{
+				"id": 1,
+				"raster": 5,
+				"size": "3",
+				"angle": "21.8",
+				"slices": 69,
+				"grayscale": false,
+				"interactive": false,
+				"mouseX": 1258,
+				"mouseY": 129
+			}
+		], [
 			{ // lined
 				"id": 0,
 				"raster": 1,

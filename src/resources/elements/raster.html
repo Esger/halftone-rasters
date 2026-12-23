@@ -16,7 +16,7 @@
 				id.one-time="'tab-' + model.id"
 				checked>
 		<dt>
-			<label for="tab-${model.id}">${selectedMap.value}</label>
+			<label for="tab-${model.id}">${selectedMap.label || selectedMap.value}</label>
 			<button if.bind="count > 1"
 					class="remove"
 					click.delegate="remove()">&times;</button>
@@ -34,7 +34,7 @@
 							id.bind="mapSettingName"
 							change.delegate="mapChanged()">
 						<option repeat.for="map of maps"
-								model.bind="map">${map.value}
+								model.bind="map">${map.label || map.value}
 						</option>
 					</select>
 				</fieldset>
@@ -91,7 +91,7 @@
 							input.delegate="settingChanged()">
 				</fieldset>
 
-				<fieldset if.bind="['lined','dotted','image'].includes(selectedMap.value.toLowerCase())"
+				<fieldset if.bind="['lined','dotted','hexagonal','image'].includes(selectedMap.value.toLowerCase())"
 						  data-value="${selectedMap.value.toLowerCase()}">
 					<let angle-setting-name.bind="'angle-' + model.id"></let>
 					<label for.bind="angleSettingName">Angle: ${model.angle & throttle}°</label>
