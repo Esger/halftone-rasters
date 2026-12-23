@@ -1,6 +1,7 @@
 raster {
 	--size          : 100%;
 	--angle         : 0deg;
+	--color         : #777777;
 	--sliceAngle    : 30deg;
 	--halfSliceAngle: 15deg;
 	position        : relative;
@@ -20,7 +21,7 @@ raster {
 	}
 
 	&.dotted {
-		background-image   : radial-gradient(closest-corner, #777, #fff);
+		background-image   : radial-gradient(closest-corner, var(--color), #fff);
 		background-repeat  : repeat;
 		background-position: center;
 		background-size    : var(--size) var(--size);
@@ -36,8 +37,8 @@ raster {
 		--hex-h              : calc(var(--size) * 1.7320508);
 		--hex-r              : calc(var(--size) * 0.5773503);
 		background-color     : #fff;
-		background-image     : radial-gradient(circle var(--hex-r), #777, #fff),
-							   radial-gradient(circle var(--hex-r), #777, #fff);
+		background-image     : radial-gradient(circle var(--hex-r), var(--color), #fff),
+							   radial-gradient(circle var(--hex-r), var(--color), #fff);
 		background-repeat    : repeat;
 		background-size      : var(--hex-w) var(--hex-h);
 		background-position  : center,
@@ -47,7 +48,7 @@ raster {
 	}
 
 	&.lined {
-		background-image   : linear-gradient(#fff, #777, #fff);
+		background-image   : linear-gradient(#fff, var(--color), #fff);
 		background-repeat  : repeat-y;
 		background-position: center;
 		background-size    : 100% var(--size);
@@ -59,7 +60,7 @@ raster {
 	}
 
 	&.radial {
-		background-image   : repeating-radial-gradient(circle, #777, #fff, #777 var(--size));
+		background-image   : repeating-radial-gradient(circle, var(--color), #fff, var(--color) var(--size));
 		background-repeat  : no-repeat;
 		background-position: center;
 		background-size    : 200% 200%;
@@ -74,7 +75,7 @@ raster {
 	}
 
 	&.conical {
-		background-image   : repeating-conic-gradient(#777 0, #fff var(--halfSliceAngle), #777 var(--sliceAngle));
+		background-image   : repeating-conic-gradient(var(--color) 0, #fff var(--halfSliceAngle), var(--color) var(--sliceAngle));
 		background-repeat  : no-repeat;
 		background-position: center;
 		background-size    : 200% 200%;

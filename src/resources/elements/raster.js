@@ -25,6 +25,9 @@ export class RasterCustomElement {
 	}
 
 	bind() {
+		if (!this.model.color) {
+			this.model.color = '#777777';
+		}
 		const interactive = this.model.interactive;
 		this.model.interactive = undefined;
 		setTimeout(() => {
