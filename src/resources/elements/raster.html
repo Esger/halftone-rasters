@@ -4,6 +4,7 @@
 				${model.hidden ? 'hidden' : ''}"
 		  style="--size: ${model.size}vmax;
 				--angle: ${model.angle}deg;
+				--color: ${model.color || '#777777'};
 		  		--image: url(${model.fileUrl});
 				--sliceAngle: ${360 / model.slices}deg;
 				--halfSliceAngle: ${180 / model.slices}deg;
@@ -72,6 +73,15 @@
 							checked.bind="model.hidden"
 							change.delegate="settingChanged()"
 							id.bind="hiddenSettingName">
+
+					<let color-setting-name.bind="'color-' + model.id"></let>
+					<input if.bind="selectedMap.value != 'image'"
+							type="color"
+							value.bind="model.color"
+							change.delegate="settingChanged()"
+							id.bind="colorSettingName"
+							aria-label="Color"
+							title="Color">
 				</fieldset>
 
 				<fieldset if.bind="!['conical'].includes(selectedMap.value.toLowerCase())">

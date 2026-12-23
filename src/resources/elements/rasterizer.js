@@ -29,12 +29,15 @@ export class RasterizerCustomElement {
 			settings = this._getMySettings();
 		else
 			this._saveSettings(settings);
+		const savedContrast = this._mySettingsService.getMySettings('contrast');
+		this.contrast = savedContrast != null ? savedContrast : 80;
 		console.table('settings', settings);
 
 		this._setup(settings);
 
 		this._saveSettingsSubscription = this._eventAggregator.subscribe('save-settings', _ => this._saveSettings());
 		this._showSettingSubscription = this._eventAggregator.subscribe('show-setting', settings => this._setup(settings));
+		this._contrastSubscription = this._eventAggregator.subscribe('contrast-changed', contrast => this.contrast = contrast);
 		this._mouseMovedSubscription = this._eventAggregator.subscribe('mouse-moved', event => this._mouseMoved(event));
 		this._removeSubscriptions = this._eventAggregator.subscribe('remove-raster', id => this._removeSheet(id));
 		this._duplicateSubscriptions = this._eventAggregator.subscribe('add-raster', _ => this._addSheet());
@@ -52,6 +55,7 @@ export class RasterizerCustomElement {
 	detached() {
 		this._saveSettingsSubscription.dispose();
 		this._showSettingSubscription.dispose();
+		this._contrastSubscription.dispose();
 		this._mouseMovedSubscription.dispose();
 		this._removeSubscriptions.dispose();
 		this._duplicateSubscriptions.dispose();
@@ -140,6 +144,9 @@ export class RasterizerCustomElement {
 		const settingsParam = urlParam.get('settings');
 		const settings = JSON.parse(decodeURIComponent(settingsParam));
 		this._mySettingsService.saveMySettings(settings);
+		if (settings.contrast != null) {
+			this._mySettingsService.saveMySettings('contrast', settings.contrast);
+		}
 		return settings.sheets;
 	}
 
