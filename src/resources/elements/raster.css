@@ -15,6 +15,10 @@ raster {
 		filter: grayscale(1);
 	}
 
+	&.hidden {
+		display: none;
+	}
+
 	&.dotted {
 		background-image   : radial-gradient(closest-corner, #777, #fff);
 		background-repeat  : repeat;

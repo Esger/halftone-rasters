@@ -1,6 +1,7 @@
 <template class="${selectedMap.value.toLowerCase()}
 				${model.grayscale ? 'grayscale' : ''}
-				${model.interactive ? 'interactive' : ''}"
+				${model.interactive ? 'interactive' : ''}
+				${model.hidden ? 'hidden' : ''}"
 		  style="--size: ${model.size}vmax;
 				--angle: ${model.angle}deg;
 		  		--image: url(${model.fileUrl});
@@ -15,8 +16,9 @@
 				name="tabs"
 				id.one-time="'tab-' + model.id"
 				checked>
-		<dt>
-			<label for="tab-${model.id}">${selectedMap.label || selectedMap.value}</label>
+		<dt class="${model.hidden ? 'hidden' : ''}">
+			<label for="tab-${model.id}"
+				   title="${selectedMap.label || selectedMap.value}">${selectedMap.label || selectedMap.value}</label>
 			<button if.bind="count > 1"
 					class="remove"
 					click.delegate="remove()">&times;</button>
@@ -24,10 +26,9 @@
 		<dd>
 			<section>
 				<fieldset>
-					<dummy></dummy>
 					<let map-setting-name.bind="'map-' + model.id"></let>
-					<label class="sectionHeader"
-							for.bind="mapSettingName">
+					<label for.bind="mapSettingName">Type</label>
+					<label class="sectionHeader">
 							<span repeat.for="map of maps"
 									if.bind="map.id == selectedMap.id">${map.value}</span></label>
 					<select value.bind="selectedMap"
@@ -58,12 +59,19 @@
 							id.bind="grayscaleSettingName">
 				</fieldset>
 
-				<fieldset>
+				<fieldset class="toggles">
 					<let interactive-setting-name.bind="'interactive-' + model.id"></let>
 					<label for.bind="interactiveSettingName">Interactive</label>
 					<input type="checkbox"
 							checked.bind="model.interactive"
 							id.bind="interactiveSettingName">
+
+					<let hidden-setting-name.bind="'hidden-' + model.id"></let>
+					<label for.bind="hiddenSettingName">Hidden</label>
+					<input type="checkbox"
+							checked.bind="model.hidden"
+							change.delegate="settingChanged()"
+							id.bind="hiddenSettingName">
 				</fieldset>
 
 				<fieldset if.bind="!['conical'].includes(selectedMap.value.toLowerCase())">
