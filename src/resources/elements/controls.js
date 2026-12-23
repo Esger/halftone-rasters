@@ -22,6 +22,17 @@ export class Controls {
 		}
 	}
 
+	reset() {
+		const defaults = this._mySettingsService.reset();
+		this.contrast = defaults.contrast;
+		this.contrastSlider = this._contrastToSlider(this.contrast);
+		this._eventAggregator.publish('contrast-changed', this.contrast);
+		this._eventAggregator.publish('show-setting', defaults.sheets);
+		if (window.location.search) {
+			window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+		}
+	}
+
 	_sliderToContrast(slider) {
 		const raw = 1 + 79 * Math.pow(Number(slider) / 100, 2.5);
 		return raw < 10 ? Math.round(raw * 10) / 10 : Math.round(raw);

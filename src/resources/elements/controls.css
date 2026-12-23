@@ -89,11 +89,16 @@ controls {
 		}
 
 		&.global-control {
-			margin: 0.2rem 0 0.6rem;
+			margin   : 0.2rem 0 0.6rem;
+			max-width: none;
 
 			>label:first-of-type {
 				flex       : 0 0 14ch;
 				white-space: nowrap;
+			}
+
+			>button {
+				flex: 0 0 auto;
 			}
 		}
 
