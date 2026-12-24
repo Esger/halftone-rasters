@@ -15,6 +15,7 @@ export class RasterizerCustomElement {
 		this._rastersLocked = false;
 		this._isTouch = sessionStorage.getItem('touch-device') === 'true';
 		this._isIframed = window.parent !== window;
+		this._iframeStartOffset = { x: 0, y: 0 };
 
 		this.sheets = [
 			{
@@ -144,8 +145,10 @@ export class RasterizerCustomElement {
 	_setup(settings) {
 		this.sheets = settings;
 		if (this._isIframed) {
-			this.mouseX = window.innerWidth / 2;
-			this.mouseY = window.innerHeight / 2;
+			const { x, y } = this._iframeStartOffset;
+			const vmax = Math.max(window.innerWidth, window.innerHeight);
+			this.mouseX = window.innerWidth / 2 + x * vmax;
+			this.mouseY = window.innerHeight / 2 + y * vmax;
 		} else {
 			this.mouseX = settings[0].mouseX;
 			this.mouseY = settings[0].mouseY;
@@ -170,6 +173,8 @@ export class RasterizerCustomElement {
 	}
 
 	_iframeDefaultSheets() {
+		// position of the eye in the default photo, relative to its center, in vmax (photo is 100vmax wide)
+		this._iframeStartOffset = { x: -0.015, y: -0.1 };
 		return [
 			{
 				id: 0,
@@ -178,7 +183,7 @@ export class RasterizerCustomElement {
 				angle: 0,
 				slices: 69,
 				color: '#777777',
-				grayscale: true,
+				grayscale: false,
 				interactive: false
 			},
 			{
