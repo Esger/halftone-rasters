@@ -8,7 +8,14 @@ export class App {
 		this._element = element;
 		this._eventAggregator = eventAggregator;
 		this._determineTouchDevice();
+		this._determineIframed();
 		this._element.addEventListener('mousemove', this.mouseMoved.bind(this));
+	}
+
+	_determineIframed() {
+		if (window.parent !== window) {
+			$('body').addClass('isIframed');
+		}
 	}
 
 	_determineTouchDevice() {
