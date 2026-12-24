@@ -14,6 +14,8 @@ export class RasterizerCustomElement {
 		this._constrain = false;
 		this._rastersLocked = false;
 		this._isTouch = sessionStorage.getItem('touch-device') === 'true';
+		this._isIframed = window.parent !== window;
+		this._iframeStartOffset = { x: 0, y: 0 };
 
 		this.sheets = [
 			{
@@ -24,12 +26,22 @@ export class RasterizerCustomElement {
 			}
 		]
 
-		let settings = this._getSettingsFromUrl();
-		if (!settings)
-			settings = this._getMySettings();
-		else
+		const urlSettings = this._getSettingsFromUrl();
+		let settings = urlSettings
+			? urlSettings.sheets
+			: this._isIframed
+				? this._iframeDefaultSheets()
+				: this._getMySettings();
+		if (urlSettings && !this._isIframed)
 			this._saveSettings(settings);
-		const savedContrast = this._mySettingsService.getMySettings('contrast');
+		if (this._isIframed) {
+			settings = structuredClone(settings).map(sheet => (
+				sheet.raster === 3 ? { ...sheet, interactive: true } : sheet
+			));
+		}
+		const savedContrast = urlSettings && urlSettings.contrast != null
+			? urlSettings.contrast
+			: this._mySettingsService.getMySettings('contrast');
 		this.contrast = savedContrast != null ? savedContrast : 80;
 		console.table('settings', settings);
 
@@ -80,6 +92,7 @@ export class RasterizerCustomElement {
 	}
 
 	lockRasters() {
+		if (this._isIframed) return;
 		this._eventAggregator.publish('show-share-control', !this._rastersLocked);
 		if (this._isTouch) return;
 		this._rastersLocked = !this._rastersLocked;
@@ -131,8 +144,15 @@ export class RasterizerCustomElement {
 
 	_setup(settings) {
 		this.sheets = settings;
-		this.mouseX = settings[0].mouseX;
-		this.mouseY = settings[0].mouseY;
+		if (this._isIframed) {
+			const { x, y } = this._iframeStartOffset;
+			const vmax = Math.max(window.innerWidth, window.innerHeight);
+			this.mouseX = window.innerWidth / 2 + x * vmax;
+			this.mouseY = window.innerHeight / 2 + y * vmax;
+		} else {
+			this.mouseX = settings[0].mouseX;
+			this.mouseY = settings[0].mouseY;
+		}
 	}
 
 	_getSettingsFromUrl() {
@@ -143,11 +163,40 @@ export class RasterizerCustomElement {
 
 		const settingsParam = urlParam.get('settings');
 		const settings = JSON.parse(decodeURIComponent(settingsParam));
-		this._mySettingsService.saveMySettings(settings);
-		if (settings.contrast != null) {
-			this._mySettingsService.saveMySettings('contrast', settings.contrast);
+		if (!this._isIframed) {
+			this._mySettingsService.saveMySettings(settings);
+			if (settings.contrast != null) {
+				this._mySettingsService.saveMySettings('contrast', settings.contrast);
+			}
 		}
-		return settings.sheets;
+		return settings;
+	}
+
+	_iframeDefaultSheets() {
+		// position of the eye in the default photo, relative to its center, in vmax (photo is 100vmax wide)
+		this._iframeStartOffset = { x: -0.015, y: -0.1 };
+		return [
+			{
+				id: 0,
+				raster: 4,
+				size: 100,
+				angle: 0,
+				slices: 69,
+				color: '#777777',
+				grayscale: false,
+				interactive: false
+			},
+			{
+				id: 1,
+				raster: 3,
+				size: 1,
+				angle: 0,
+				slices: 40,
+				color: '#777777',
+				grayscale: false,
+				interactive: true
+			}
+		];
 	}
 
 	_getMySettings() {
@@ -156,6 +205,7 @@ export class RasterizerCustomElement {
 	}
 
 	_saveSettings(settings = undefined, value) {
+		if (this._isIframed) return;
 		this._mySettingsService.saveMySettings('sheets', this.sheets);
 		if (settings) this._mySettingsService.saveMySettings(settings, value);
 	}

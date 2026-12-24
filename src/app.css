@@ -9,3 +9,10 @@ html {
 		font-family: monospace;
 	}
 }
+
+.isIframed {
+	controls,
+	share-control {
+		display: none;
+	}
+}
